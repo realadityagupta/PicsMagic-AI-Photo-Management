@@ -1,0 +1,36 @@
+# Web API
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9
+
+# Database + vector search
+SQLAlchemy==2.0.30
+psycopg2-binary==2.9.9
+pgvector==0.2.5
+
+# Settings / validation
+pydantic==2.7.4
+pydantic-settings==2.3.4
+
+# Image handling + duplicate detection
+Pillow==10.3.0
+ImageHash==4.3.1
+
+# AI: embeddings (CLIP) and face recognition
+# NOTE: sentence-transformers pulls in torch. In Docker we install the CPU-only
+# torch wheel first (see Dockerfile) to keep the image smaller.
+sentence-transformers==3.0.1
+insightface==0.7.3
+onnxruntime==1.18.0
+scikit-learn==1.5.0
+numpy==1.26.4
+
+# Google Photos (optional connector)
+requests==2.32.3
+google-api-python-client==2.134.0
+google-auth-httplib2==0.2.0
+google-auth-oauthlib==1.2.0
+
+# Tests
+pytest==8.2.2
+httpx==0.27.0

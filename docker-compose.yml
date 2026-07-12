@@ -1,0 +1,42 @@
+# Three services: the API, the background worker, and Postgres (with pgvector).
+# The api and worker share the same image and the same /data volume so they can
+# both read the image files.
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: picsmagic
+      POSTGRES_PASSWORD: picsmagic
+      POSTGRES_DB: picsmagic
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U picsmagic"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build: .
+    env_file: .env
+    command: ["python", "-m", "app.worker.runner"]
+    volumes:
+      - ./data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

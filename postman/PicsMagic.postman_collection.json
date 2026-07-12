@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "PicsMagic",
+    "description": "AI photo management platform API. Set the {{base_url}} variable (default http://localhost:8000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Ingest local folder",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"path\": \"/data/samples\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/ingest/local", "host": ["{{base_url}}"], "path": ["ingest", "local"] }
+      }
+    },
+    {
+      "name": "Ingest Google Photos",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{base_url}}/ingest/google", "host": ["{{base_url}}"], "path": ["ingest", "google"] }
+      }
+    },
+    {
+      "name": "Job status",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/jobs/1", "host": ["{{base_url}}"], "path": ["jobs", "1"] }
+      }
+    },
+    {
+      "name": "List images (by category)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/images?category=receipts&page=1&page_size=50",
+          "host": ["{{base_url}}"],
+          "path": ["images"],
+          "query": [
+            { "key": "category", "value": "receipts" },
+            { "key": "page", "value": "1" },
+            { "key": "page_size", "value": "50" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Image thumbnail",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/images/1/thumbnail", "host": ["{{base_url}}"], "path": ["images", "1", "thumbnail"] }
+      }
+    },
+    {
+      "name": "Categories",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/categories", "host": ["{{base_url}}"], "path": ["categories"] }
+      }
+    },
+    {
+      "name": "Duplicates",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/duplicates", "host": ["{{base_url}}"], "path": ["duplicates"] }
+      }
+    },
+    {
+      "name": "People",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/people", "host": ["{{base_url}}"], "path": ["people"] }
+      }
+    },
+    {
+      "name": "Person detail",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/people/1", "host": ["{{base_url}}"], "path": ["people", "1"] }
+      }
+    },
+    {
+      "name": "Rename person",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice\"\n}" },
+        "url": { "raw": "{{base_url}}/people/1", "host": ["{{base_url}}"], "path": ["people", "1"] }
+      }
+    },
+    {
+      "name": "Natural-language search",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/search?q=medical prescription&k=20",
+          "host": ["{{base_url}}"],
+          "path": ["search"],
+          "query": [
+            { "key": "q", "value": "medical prescription" },
+            { "key": "k", "value": "20" }
+          ]
+        }
+      }
+    }
+  ]
+}

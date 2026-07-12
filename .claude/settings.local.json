@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import fastapi, sqlalchemy, pydantic, PIL, numpy, sklearn, imagehash, httpx; print\\('core test deps present'\\)\")",
+      "PowerShell($cmds = @\\('py -3.13','py -3.12','py -3.11','py -3.10','python','python3'\\); foreach \\($c in $cmds\\) { try { $v = & cmd /c \"$c --version 2>&1\"; Write-Output \"$c => $v\" } catch { Write-Output \"$c => \\(not found\\)\" } })",
+      "PowerShell(docker info *)",
+      "Bash(python -m py_compile app/__init__.py app/main.py app/config.py app/database.py app/models.py app/schemas.py app/routers/*.py app/sources/*.py app/ai/*.py app/worker/*.py tests/*.py scripts/*.py)",
+      "Bash(python -c \"import json; json.load\\(open\\('postman/PicsMagic.postman_collection.json'\\)\\); print\\('postman JSON valid'\\)\")",
+      "PowerShell(foreach \\($c in @\\('uv','conda','pyenv','mamba','poetry'\\)\\) { $p = \\(Get-Command $c -ErrorAction SilentlyContinue\\); if \\($p\\) { Write-Output \"$c => $\\($p.Source\\)\" } else { Write-Output \"$c => \\(not found\\)\" } })"
+    ]
+  }
+}

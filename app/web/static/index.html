@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) 2026 Aditya Gupta. All rights reserved.
+  Shared for academic evaluation only - see LICENSE for terms.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PicsMagic</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>PicsMagic</h1>
+    <p class="tagline">AI photo management &mdash; search, categories, people and duplicates.</p>
+  </header>
+
+  <!-- Simple tab bar. The matching section is shown when a tab is clicked. -->
+  <nav class="tabs">
+    <button data-tab="search" class="active">Search</button>
+    <button data-tab="categories">Categories</button>
+    <button data-tab="people">People</button>
+    <button data-tab="duplicates">Duplicates</button>
+    <button data-tab="ingest">Add photos</button>
+  </nav>
+
+  <main>
+    <section id="search" class="tab-panel active">
+      <form id="search-form">
+        <input type="text" id="search-input" placeholder="e.g. receipts, my dog at the beach, mountains" />
+        <button type="submit">Search</button>
+      </form>
+      <div id="search-results" class="grid"></div>
+    </section>
+
+    <section id="categories" class="tab-panel">
+      <div id="category-list" class="chips"></div>
+      <div id="category-results" class="grid"></div>
+    </section>
+
+    <section id="people" class="tab-panel">
+      <div id="people-list" class="grid"></div>
+    </section>
+
+    <section id="duplicates" class="tab-panel">
+      <div id="duplicate-list"></div>
+    </section>
+
+    <section id="ingest" class="tab-panel">
+      <p>Enter a folder path <em>inside the container</em> (e.g. <code>/data/samples</code>).</p>
+      <form id="ingest-form">
+        <input type="text" id="ingest-path" placeholder="/data/samples" />
+        <button type="submit">Ingest folder</button>
+      </form>
+      <p id="ingest-status"></p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
